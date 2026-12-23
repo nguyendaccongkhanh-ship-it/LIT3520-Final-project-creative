@@ -86,7 +86,7 @@
 
     /* Shift slightly below the sticky reader header when split view is active */
     .app-container.split-active ~ .audio-toggle-btn {
-      top: 6.6rem;
+      top: 7.4rem;
     }
 
     /* Left / Center Map & Story Stage */
@@ -332,7 +332,7 @@
       color: #fff;
     }
 
-    /* Right Reader Panel */
+    /* Right Reader Panel (Zero Layout Shift with Dual-Mode Grid) */
     .reader-panel {
       width: 0;
       height: 0;
@@ -352,7 +352,7 @@
       height: 100vh;
       min-height: 100vh;
       opacity: 1;
-      overflow-y: auto;
+      overflow: hidden;
       pointer-events: auto;
     }
 
@@ -362,8 +362,9 @@
       background: rgba(20, 17, 22, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(201, 162, 77, 0.25);
-      padding: 1.25rem 2rem;
+      padding: 1.15rem 1.75rem;
       z-index: 20;
+      flex-shrink: 0;
     }
 
     .header-top {
@@ -371,12 +372,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     .region-heading {
       font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       color: #e05347;
     }
 
@@ -406,13 +407,13 @@
     }
 
     .canto-tab {
-      padding: 8px 18px;
+      padding: 7px 16px;
       border: 1px solid rgba(201, 162, 77, 0.35);
       background: #201a22;
       border-radius: 20px;
       font-family: 'Cinzel', serif;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       color: #e6dcc8;
       transition: all 0.2s;
@@ -428,11 +429,133 @@
       border-color: var(--accent-red);
     }
 
+    .reader-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .reader-mode-switch {
+      display: inline-flex;
+      background: #1a151d;
+      border: 1px solid rgba(201, 162, 77, 0.35);
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .reader-mode-btn {
+      background: transparent;
+      border: 0;
+      color: #cfc5b4;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .reader-mode-btn.active {
+      background: rgba(201, 162, 77, 0.22);
+      color: #f4ece0;
+    }
+
+    .reader-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .reader-body-grid.has-margin-notes {
+      grid-template-columns: minmax(0, 1.3fr) minmax(265px, 0.9fr);
+    }
+
     .poem-container {
-      padding: 2.5rem 2rem 12rem;
-      max-width: 680px;
-      margin: 0 auto;
+      padding: 2.25rem 2rem 10rem;
+      max-width: 66ch;
       width: 100%;
+      margin: 0 auto;
+      overflow-y: auto;
+      height: 100%;
+    }
+
+    .margin-notes-pane {
+      display: none;
+      border-left: 1px solid rgba(201, 162, 77, 0.22);
+      background: #110e14;
+      padding: 1.35rem 1.2rem 8rem;
+      overflow-y: auto;
+      height: 100%;
+    }
+
+    .reader-body-grid.has-margin-notes .margin-notes-pane {
+      display: block;
+    }
+
+    .reader-body-grid.notes-only-mode {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reader-body-grid.notes-only-mode .poem-container {
+      display: none;
+    }
+
+    .reader-body-grid.notes-only-mode .margin-notes-pane {
+      display: block;
+      border-left: 0;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 2rem 10rem;
+    }
+
+    .margin-notes-header {
+      font-family: 'Cinzel', serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #c9a24d;
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(201, 162, 77, 0.2);
+    }
+
+    .note-card {
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.8rem;
+      border-radius: 8px;
+      background: #19151d;
+      border: 1px solid rgba(201, 162, 77, 0.2);
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .note-card:hover {
+      border-color: rgba(201, 162, 77, 0.55);
+    }
+
+    .note-card.is-highlighted {
+      border-color: #e6c373;
+      box-shadow: 0 0 0 1px rgba(230, 195, 115, 0.35);
+    }
+
+    .note-card-meta {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      color: #e6c373;
+      margin-bottom: 0.35rem;
+    }
+
+    .note-card-body {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.06rem;
+      line-height: 1.6;
+      color: #efe7d8;
     }
 
     .canto-title {
@@ -449,7 +572,7 @@
       color: #b7ad9c;
       font-family: 'Crimson Text', serif;
       font-size: 1.1rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
     }
 
     .stanza {
@@ -473,6 +596,11 @@
       border-left-color: rgba(201, 162, 77, 0.45);
     }
 
+    .stanza.is-note-focused {
+      background-color: rgba(201, 162, 77, 0.11);
+      border-left-color: #e6c373;
+    }
+
     .line-num {
       position: absolute;
       right: 0.25rem;
@@ -484,74 +612,27 @@
       user-select: none;
     }
 
-    .stanza-notes-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 0.45rem;
-    }
-
-    .line-note-chip {
-      background: rgba(201, 162, 77, 0.12);
-      border: 1px solid rgba(201, 162, 77, 0.42);
-      color: #e6c373;
-      border-radius: 999px;
-      padding: 2px 10px;
+    .line-anchor-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .line-note-chip:hover {
-      background: rgba(201, 162, 77, 0.24);
-      border-color: #f4ece0;
-    }
-
-    .book-notes-drawer {
-      position: fixed;
-      right: 0;
-      top: 0;
-      width: min(440px, 92vw);
-      height: 100vh;
-      background: #17131a;
-      border-left: 1px solid rgba(201, 162, 77, 0.45);
-      box-shadow: -16px 0 40px rgba(0, 0, 0, 0.75);
-      z-index: 90;
-      padding: 1.5rem;
-      overflow-y: auto;
-      transform: translateX(100%);
-      transition: transform 0.28s ease;
-    }
-
-    .book-notes-drawer.open {
-      transform: translateX(0);
-    }
-
-    .book-notes-drawer h4 {
-      font-family: 'Cinzel', serif;
-      color: #e6c373;
-      margin-bottom: 0.75rem;
-      padding-right: 4.5rem;
-    }
-
-    .book-notes-drawer #bookNoteBody {
-      font-family: 'Crimson Text', serif;
-      font-size: 1.15rem;
-      line-height: 1.65;
-      color: #f4ece0;
-    }
-
-    .book-notes-close {
-      float: right;
-      background: #261f2c;
-      border: 1px solid rgba(201, 162, 77, 0.4);
-      color: #f4ece0;
-      padding: 4px 10px;
+      color: #d7b66a;
+      background: rgba(201, 162, 77, 0.12);
+      border: 1px solid rgba(201, 162, 77, 0.35);
       border-radius: 4px;
       cursor: pointer;
+      vertical-align: middle;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .line-anchor-tag:hover,
+    .line-anchor-tag.is-active {
+      background: rgba(184, 50, 39, 0.32);
+      border-color: #e05347;
+      color: #fff;
     }
 
     .gloss-wrapper {
@@ -649,6 +730,19 @@
       border-radius: 8px;
     }
 
+    @media (max-width: 1100px) {
+      .reader-body-grid.has-margin-notes {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .margin-notes-pane {
+        border-left: 0;
+        border-top: 1px solid rgba(201, 162, 77, 0.25);
+        max-height: 40vh;
+        height: auto;
+      }
+    }
+
     @media (max-width: 850px) {
       .audio-toggle-btn {
         top: 0.75rem;
@@ -684,6 +778,11 @@
         width: 100%;
         height: auto;
         min-height: 75vh;
+        overflow: visible;
+      }
+
+      .poem-container {
+        height: auto;
         overflow-y: visible;
       }
     }
@@ -794,7 +893,7 @@
     <p class="map-hint" id="mapHint">Click any circle in the illustration to inspect its Cantos.</p>
   </div>
 
-  <!-- RIGHT: CANTO READER -->
+  <!-- RIGHT: CANTO READER (DUAL-MODE, ZERO LAYOUT SHIFT) -->
   <div class="reader-panel" id="readerPanel">
     <div class="reader-header">
       <div class="header-top">
@@ -802,9 +901,19 @@
         <button class="close-btn" type="button" onclick="closeReader()">Back to Overview</button>
       </div>
       <div class="canto-tabs" id="cantoTabs"></div>
+      <div class="reader-subbar">
+        <div class="reader-mode-switch" role="tablist" aria-label="Reader view mode">
+          <button type="button" class="reader-mode-btn active" data-mode="poem" onclick="setReaderMode('poem')">Poem</button>
+          <button type="button" class="reader-mode-btn" data-mode="split" onclick="setReaderMode('split')">Poem + Notes</button>
+          <button type="button" class="reader-mode-btn" data-mode="notes" onclick="setReaderMode('notes')">Notes Index</button>
+        </div>
+      </div>
     </div>
 
-    <div class="poem-container" id="poemContainer"></div>
+    <div class="reader-body-grid" id="readerBodyGrid">
+      <div class="poem-container" id="poemContainer"></div>
+      <aside class="margin-notes-pane" id="marginNotesPane" aria-label="Reference Notes"></aside>
+    </div>
   </div>
 </div>
 
@@ -1002,41 +1111,132 @@
   })();
 
   /* ============================================================
-     BOOK NOTES DRAWER (Line-Range Notes from glossary-notes.js)
+     DUAL-MODE READER & SYNCHRONIZED MARGIN NOTES
      ============================================================ */
-  function ensureBookNoteDrawer() {
-    let drawer = document.getElementById("bookNotesDrawer");
-    if (drawer) return drawer;
-    drawer = document.createElement("aside");
-    drawer.id = "bookNotesDrawer";
-    drawer.className = "book-notes-drawer";
-    drawer.setAttribute("aria-label", "Book Reference Note");
+  let currentReaderMode = "poem";
+  let currentCantoMeta = null;
+  let activeRangeKey = null;
 
-    const closeBtn = document.createElement("button");
-    closeBtn.type = "button";
-    closeBtn.className = "book-notes-close";
-    closeBtn.id = "closeBookNotesDrawer";
-    closeBtn.textContent = "Close";
-    closeBtn.onclick = () => drawer.classList.remove("open");
+  function setReaderMode(mode) {
+    currentReaderMode = mode;
+    const grid = document.getElementById("readerBodyGrid");
 
-    const titleEl = document.createElement("h4");
-    titleEl.id = "bookNoteTitle";
+    document.querySelectorAll(".reader-mode-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mode === mode);
+    });
 
-    const bodyEl = document.createElement("div");
-    bodyEl.id = "bookNoteBody";
+    grid.classList.remove("has-margin-notes", "notes-only-mode");
 
-    drawer.appendChild(closeBtn);
-    drawer.appendChild(titleEl);
-    drawer.appendChild(bodyEl);
-    document.body.appendChild(drawer);
-    return drawer;
+    if (mode === "split") {
+      grid.classList.add("has-margin-notes");
+    } else if (mode === "notes") {
+      grid.classList.add("notes-only-mode");
+    }
+
+    if (currentCantoMeta) {
+      renderMarginNotes(currentCantoMeta, activeRangeKey);
+    }
   }
 
-  function openBookNoteDrawer(cantoLabel, note) {
-    const drawer = ensureBookNoteDrawer();
-    drawer.querySelector("#bookNoteTitle").textContent = `${cantoLabel} · Lines ${note.lines}`;
-    drawer.querySelector("#bookNoteBody").textContent = note.text;
-    drawer.classList.add("open");
+  function clearStanzaFocus() {
+    document.querySelectorAll("#poemContainer .stanza.is-note-focused").forEach(el => {
+      el.classList.remove("is-note-focused");
+    });
+    document.querySelectorAll("#poemContainer .line-anchor-tag.is-active").forEach(el => {
+      el.classList.remove("is-active");
+    });
+  }
+
+  function highlightStanzaForRange(lineStart, lineEnd) {
+    clearStanzaFocus();
+    const stanzas = document.querySelectorAll("#poemContainer .stanza");
+    let matchedStanza = null;
+
+    for (const st of stanzas) {
+      const start = Number(st.dataset.lineStart);
+      const end = Number(st.dataset.lineEnd);
+      if (start <= lineEnd && end >= lineStart) {
+        st.classList.add("is-note-focused");
+        if (!matchedStanza) matchedStanza = st;
+      }
+    }
+
+    const rangeKey = `${lineStart}-${lineEnd}`;
+    document.querySelectorAll(`.line-anchor-tag[data-range-key="${rangeKey}"]`).forEach(tag => {
+      tag.classList.add("is-active");
+    });
+
+    return matchedStanza;
+  }
+
+  function renderMarginNotes(canto, highlightedKey = null) {
+    const pane = document.getElementById("marginNotesPane");
+    const notes = (window.CANTO_LINE_NOTES && window.CANTO_LINE_NOTES[canto.id]) || [];
+    pane.innerHTML = "";
+
+    const header = document.createElement("div");
+    header.className = "margin-notes-header";
+    header.textContent = `${canto.label} · Book Notes (${notes.length})`;
+    pane.appendChild(header);
+
+    if (!notes.length) {
+      const empty = document.createElement("p");
+      empty.className = "canto-subtitle";
+      empty.textContent = `No book notes available for ${canto.label}.`;
+      pane.appendChild(empty);
+      return;
+    }
+
+    notes.forEach(note => {
+      const key = `${note.lineStart}-${note.lineEnd}`;
+      const card = document.createElement("article");
+      card.className = "note-card" + (key === highlightedKey ? " is-highlighted" : "");
+      card.dataset.rangeKey = key;
+
+      const meta = document.createElement("div");
+      meta.className = "note-card-meta";
+      meta.textContent = `${canto.label} · Lines ${note.lines}`;
+
+      const body = document.createElement("div");
+      body.className = "note-card-body";
+      body.textContent = note.text;
+
+      card.appendChild(meta);
+      card.appendChild(body);
+      card.onclick = () => jumpToStanzaForRange(note.lineStart, note.lineEnd, key);
+      pane.appendChild(card);
+    });
+  }
+
+  function focusNoteRange(lineStart, lineEnd) {
+    const key = `${lineStart}-${lineEnd}`;
+    activeRangeKey = key;
+
+    if (currentReaderMode === "poem") {
+      setReaderMode("split");
+    } else if (currentCantoMeta) {
+      renderMarginNotes(currentCantoMeta, key);
+    }
+
+    highlightStanzaForRange(lineStart, lineEnd);
+
+    const pane = document.getElementById("marginNotesPane");
+    const card = pane ? pane.querySelector(`.note-card[data-range-key="${key}"]`) : null;
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function jumpToStanzaForRange(lineStart, lineEnd, key) {
+    activeRangeKey = key;
+    if (currentReaderMode === "notes") {
+      setReaderMode("split");
+    } else if (currentCantoMeta) {
+      renderMarginNotes(currentCantoMeta, key);
+    }
+
+    const matchedStanza = highlightStanzaForRange(lineStart, lineEnd);
+    if (matchedStanza) {
+      matchedStanza.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   }
 
   let activeScenes = [];
@@ -1047,19 +1247,19 @@
   let lastScrollTime = performance.now();
 
   (function initScrollPaceTracker() {
-    const readerPanel = document.getElementById("readerPanel");
+    const poemContainer = document.getElementById("poemContainer");
     const storyFrame = document.getElementById("storyFrame");
-    if (!readerPanel || !storyFrame) return;
+    if (!poemContainer || !storyFrame) return;
 
-    readerPanel.addEventListener("scroll", () => {
+    poemContainer.addEventListener("scroll", () => {
       const now = performance.now();
       const dt = now - lastScrollTime;
       if (dt > 20) {
-        const dy = Math.abs(readerPanel.scrollTop - lastScrollTop);
+        const dy = Math.abs(poemContainer.scrollTop - lastScrollTop);
         const speed = dy / dt;
         const fadeSec = speed > 1.8 ? 0.35 : speed > 0.8 ? 0.65 : 1.15;
         storyFrame.style.setProperty("--fade-duration", fadeSec + "s");
-        lastScrollTop = readerPanel.scrollTop;
+        lastScrollTop = poemContainer.scrollTop;
         lastScrollTime = now;
       }
     }, { passive: true });
@@ -1140,7 +1340,7 @@
   }
 
   function observeStanzaScenes(scenes) {
-    const readerPanel = document.getElementById("readerPanel");
+    const poemContainer = document.getElementById("poemContainer");
     const stanzas = document.querySelectorAll("#poemContainer .stanza");
     if (!stanzas.length) return;
 
@@ -1162,7 +1362,7 @@
         }
       });
     }, {
-      root: readerPanel,
+      root: poemContainer,
       rootMargin: "-25% 0px -45% 0px",
       threshold: 0.1
     });
@@ -1307,8 +1507,7 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       clearPinnedGlosses();
-      const drawer = document.getElementById("bookNotesDrawer");
-      if (drawer) drawer.classList.remove("open");
+      clearStanzaFocus();
     }
   });
 
@@ -1346,9 +1545,11 @@
   }
 
   function renderCanto(canto) {
+    currentCantoMeta = canto;
+    activeRangeKey = null;
+
     const container = document.getElementById('poemContainer');
-    const readerPanel = document.getElementById('readerPanel');
-    readerPanel.scrollTop = 0;
+    container.scrollTop = 0;
     lastScrollTop = 0;
     clearPinnedGlosses();
     container.innerHTML = '';
@@ -1384,6 +1585,9 @@
         lineCounter += linesInStanza.length;
         const lastLineNumber = lineCounter - 1;
 
+        stanzaDiv.dataset.lineStart = String(firstLineNumber);
+        stanzaDiv.dataset.lineEnd = String(lastLineNumber);
+
         if (firstLineNumber >= 4 && (firstLineNumber - 4) % 3 === 0) {
           const numSpan = document.createElement('span');
           numSpan.className = 'line-num';
@@ -1393,25 +1597,24 @@
 
         const pEl = document.createElement('p');
         appendFormattedStanza(pEl, text, canto.id, index);
-        stanzaDiv.appendChild(pEl);
 
         const matchedNotes = lineNotes.filter(
           n => n.lineStart <= lastLineNumber && n.lineEnd >= firstLineNumber
         );
         if (matchedNotes.length > 0) {
-          const bar = document.createElement("div");
-          bar.className = "stanza-notes-bar";
           matchedNotes.forEach(note => {
-            const chip = document.createElement("button");
-            chip.type = "button";
-            chip.className = "line-note-chip";
-            chip.textContent = `Note ${note.lines}`;
-            chip.onclick = () => openBookNoteDrawer(canto.label, note);
-            bar.appendChild(chip);
+            const tag = document.createElement("button");
+            tag.type = "button";
+            tag.className = "line-anchor-tag";
+            tag.dataset.rangeKey = `${note.lineStart}-${note.lineEnd}`;
+            tag.textContent = `§ ${note.lines}`;
+            tag.title = `Open note for lines ${note.lines}`;
+            tag.onclick = () => focusNoteRange(note.lineStart, note.lineEnd);
+            pEl.appendChild(tag);
           });
-          stanzaDiv.appendChild(bar);
         }
 
+        stanzaDiv.appendChild(pEl);
         container.appendChild(stanzaDiv);
       });
     } else {
@@ -1438,26 +1641,30 @@
       container.appendChild(box);
     }
 
+    renderMarginNotes(canto, null);
+    setReaderMode(currentReaderMode);
+
     if (window.Virgil) Virgil.attachToggle(canto.id, () => renderCanto(canto));
     setupStoryStage(canto.id);
   }
 
   function closeReader() {
     const app = document.getElementById('app');
-    const readerPanel = document.getElementById('readerPanel');
+    const poemContainer = document.getElementById('poemContainer');
     const mapPanel = document.getElementById('mapPanel');
     const composition = document.getElementById('infernoComposition');
     const storyWrap = document.getElementById("storyStageWrapper");
     const mapHint = document.getElementById("mapHint");
-    const drawer = document.getElementById("bookNotesDrawer");
 
     if (sceneObserver) {
       sceneObserver.disconnect();
       sceneObserver = null;
     }
-    if (drawer) drawer.classList.remove("open");
 
+    currentCantoMeta = null;
+    activeRangeKey = null;
     clearPinnedGlosses();
+    clearStanzaFocus();
     app.classList.remove('split-active');
     if (composition) {
       composition.classList.remove('has-active');
@@ -1473,9 +1680,10 @@
 
     document.querySelectorAll('.tier-group').forEach(btn => btn.classList.remove('active'));
 
-    readerPanel.scrollTop = 0;
+    poemContainer.scrollTop = 0;
     if (mapPanel) mapPanel.scrollTop = 0;
-    document.getElementById('poemContainer').innerHTML = '';
+    poemContainer.innerHTML = '';
+    document.getElementById('marginNotesPane').innerHTML = '';
     document.getElementById('cantoTabs').innerHTML = '';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
