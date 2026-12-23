@@ -484,6 +484,76 @@
       user-select: none;
     }
 
+    .stanza-notes-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 0.45rem;
+    }
+
+    .line-note-chip {
+      background: rgba(201, 162, 77, 0.12);
+      border: 1px solid rgba(201, 162, 77, 0.42);
+      color: #e6c373;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .line-note-chip:hover {
+      background: rgba(201, 162, 77, 0.24);
+      border-color: #f4ece0;
+    }
+
+    .book-notes-drawer {
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: min(440px, 92vw);
+      height: 100vh;
+      background: #17131a;
+      border-left: 1px solid rgba(201, 162, 77, 0.45);
+      box-shadow: -16px 0 40px rgba(0, 0, 0, 0.75);
+      z-index: 90;
+      padding: 1.5rem;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+    }
+
+    .book-notes-drawer.open {
+      transform: translateX(0);
+    }
+
+    .book-notes-drawer h4 {
+      font-family: 'Cinzel', serif;
+      color: #e6c373;
+      margin-bottom: 0.75rem;
+      padding-right: 4.5rem;
+    }
+
+    .book-notes-drawer #bookNoteBody {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: #f4ece0;
+    }
+
+    .book-notes-close {
+      float: right;
+      background: #261f2c;
+      border: 1px solid rgba(201, 162, 77, 0.4);
+      color: #f4ece0;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
     .gloss-wrapper {
       position: relative;
       display: inline-block;
@@ -750,6 +820,7 @@
 <!-- External Data Files -->
 <script src="cantos.js"></script>
 <script src="glossary.js"></script>
+<script src="glossary-notes.js"></script>
 <script src="virgil-script.js"></script>
 <script src="virgil.js"></script>
 
@@ -787,168 +858,36 @@
   /* Scene illustrations for Cantos I - V */
   const CANTO_SCENES = {
     c1: [
-      {
-        stanzaStart: 0,
-        image: "canto1-scene1.jpg",
-        badge: "Scene I of VI • Lines 1–12",
-        title: "The Dark Wood (Selva Oscura)",
-        desc: "Midway upon the journey of our life, Dante awakens lost in a savage forest."
-      },
-      {
-        stanzaStart: 4,
-        image: "canto1-scene2.jpg",
-        badge: "Scene II of VI • Lines 13–30",
-        title: "The Sunlit Hill of Salvation",
-        desc: "Emerging from the valley of terror, Dante beholds the mountain clothed in divine dawn."
-      },
-      {
-        stanzaStart: 10,
-        image: "canto1-scene3.jpg",
-        badge: "Scene III of VI • Lines 31–60",
-        title: "The Leopard, the Lion & the She-Wolf",
-        desc: "Three symbolic beasts of sin bar the ascent and drive Dante back toward the shadows."
-      },
-      {
-        stanzaStart: 20,
-        image: "canto1-scene4.jpg",
-        badge: "Scene IV of VI • Lines 61–90",
-        title: "The Shade of Virgil Appears",
-        desc: "In the vast wilderness, the spirit of the Roman poet Virgil steps forth to answer Dante's cry."
-      },
-      {
-        stanzaStart: 30,
-        image: "canto1-scene5.jpg",
-        badge: "Scene V of VI • Lines 91–111",
-        title: "Prophecy of the Greyhound (Veltro)",
-        desc: "Virgil foretells the sacred Greyhound who will hunt the greedy she-wolf back to Hell."
-      },
-      {
-        stanzaStart: 37,
-        image: "canto1-scene6.jpg",
-        badge: "Scene VI of VI • Lines 112–136",
-        title: "Setting Out Toward Eternity",
-        desc: "Virgil leads the way toward the eternal realms as Dante follows faithfully behind."
-      }
+      { stanzaStart: 0, image: "canto1-scene1.jpg", badge: "Scene I of VI • Lines 1–12", title: "The Dark Wood (Selva Oscura)", desc: "Midway upon the journey of our life, Dante awakens lost in a savage forest." },
+      { stanzaStart: 4, image: "canto1-scene2.jpg", badge: "Scene II of VI • Lines 13–30", title: "The Sunlit Hill of Salvation", desc: "Emerging from the valley of terror, Dante beholds the mountain clothed in divine dawn." },
+      { stanzaStart: 10, image: "canto1-scene3.jpg", badge: "Scene III of VI • Lines 31–60", title: "The Leopard, the Lion & the She-Wolf", desc: "Three symbolic beasts of sin bar the ascent and drive Dante back toward the shadows." },
+      { stanzaStart: 20, image: "canto1-scene4.jpg", badge: "Scene IV of VI • Lines 61–90", title: "The Shade of Virgil Appears", desc: "In the vast wilderness, the spirit of the Roman poet Virgil steps forth to answer Dante's cry." },
+      { stanzaStart: 30, image: "canto1-scene5.jpg", badge: "Scene V of VI • Lines 91–111", title: "Prophecy of the Greyhound (Veltro)", desc: "Virgil foretells the sacred Greyhound who will hunt the greedy she-wolf back to Hell." },
+      { stanzaStart: 37, image: "canto1-scene6.jpg", badge: "Scene VI of VI • Lines 112–136", title: "Setting Out Toward Eternity", desc: "Virgil leads the way toward the eternal realms as Dante follows faithfully behind." }
     ],
     c2: [
-      {
-        stanzaStart: 0,
-        image: "canto2-scene1.jpg",
-        badge: "Scene I of IV • Lines 1–42",
-        title: "Dusk & Dante's Doubts",
-        desc: "As twilight falls over the earth, Dante hesitates before the perilous descent, questioning his worthiness."
-      },
-      {
-        stanzaStart: 14,
-        image: "canto2-scene2.jpg",
-        badge: "Scene II of IV • Lines 43–84",
-        title: "Beatrice Descends to Limbo",
-        desc: "Virgil recounts how radiant Beatrice descended from Heaven to summon him to Dante's rescue."
-      },
-      {
-        stanzaStart: 28,
-        image: "canto2-scene3.jpg",
-        badge: "Scene III of IV • Lines 85–120",
-        title: "The Three Blessed Ladies of Heaven",
-        desc: "Moved by the Virgin Mary and Saint Lucia, Beatrice hastens to aid her faithful poet."
-      },
-      {
-        stanzaStart: 40,
-        image: "canto2-scene4.jpg",
-        badge: "Scene IV of IV • Lines 121–142",
-        title: "Courage Restored at the Threshold",
-        desc: "Like blossoms opening in the morning sun, Dante's heart revives as they enter the wild path."
-      }
+      { stanzaStart: 0, image: "canto2-scene1.jpg", badge: "Scene I of IV • Lines 1–42", title: "Dusk & Dante's Doubts", desc: "As twilight falls over the earth, Dante hesitates before the perilous descent, questioning his worthiness." },
+      { stanzaStart: 14, image: "canto2-scene2.jpg", badge: "Scene II of IV • Lines 43–84", title: "Beatrice Descends to Limbo", desc: "Virgil recounts how radiant Beatrice descended from Heaven to summon him to Dante's rescue." },
+      { stanzaStart: 28, image: "canto2-scene3.jpg", badge: "Scene III of IV • Lines 85–120", title: "The Three Blessed Ladies of Heaven", desc: "Moved by the Virgin Mary and Saint Lucia, Beatrice hastens to aid her faithful poet." },
+      { stanzaStart: 40, image: "canto2-scene4.jpg", badge: "Scene IV of IV • Lines 121–142", title: "Courage Restored at the Threshold", desc: "Like blossoms opening in the morning sun, Dante's heart revives as they enter the wild path." }
     ],
     c3: [
-      {
-        stanzaStart: 0,
-        image: "canto3-scene1.jpg",
-        badge: "Scene I of IV • Lines 1–21",
-        title: "The Gate of Hell",
-        desc: "Dante and Virgil stand before the dark portal inscribed with 'Abandon every hope, all you who enter.'"
-      },
-      {
-        stanzaStart: 7,
-        image: "canto3-scene2.jpg",
-        badge: "Scene II of IV • Lines 22–69",
-        title: "The Futile & The Uncommitted",
-        desc: "In the starless vestibule, cowards who lived without blame or praise chase a whirling banner stung by wasps."
-      },
-      {
-        stanzaStart: 23,
-        image: "canto3-scene3.jpg",
-        badge: "Scene III of IV • Lines 70–111",
-        title: "Charon on the River Acheron",
-        desc: "The white-haired ferryman with eyes of glowing flame rows the damned across the dark waters."
-      },
-      {
-        stanzaStart: 37,
-        image: "canto3-scene4.jpg",
-        badge: "Scene IV of IV • Lines 112–136",
-        title: "Earthquake & Crimson Flash",
-        desc: "A violent tremor shakes the weeping shore, and a blinding red flash strikes Dante senseless."
-      }
+      { stanzaStart: 0, image: "canto3-scene1.jpg", badge: "Scene I of IV • Lines 1–21", title: "The Gate of Hell", desc: "Dante and Virgil stand before the dark portal inscribed with 'Abandon every hope, all you who enter.'" },
+      { stanzaStart: 7, image: "canto3-scene2.jpg", badge: "Scene II of IV • Lines 22–69", title: "The Futile & The Uncommitted", desc: "In the starless vestibule, cowards who lived without blame or praise chase a whirling banner stung by wasps." },
+      { stanzaStart: 23, image: "canto3-scene3.jpg", badge: "Scene III of IV • Lines 70–111", title: "Charon on the River Acheron", desc: "The white-haired ferryman with eyes of glowing flame rows the damned across the dark waters." },
+      { stanzaStart: 37, image: "canto3-scene4.jpg", badge: "Scene IV of IV • Lines 112–136", title: "Earthquake & Crimson Flash", desc: "A violent tremor shakes the weeping shore, and a blinding red flash strikes Dante senseless." }
     ],
     c4: [
-      {
-        stanzaStart: 0,
-        image: "canto4-scene1.jpg",
-        badge: "Scene I of IV • Lines 1–66",
-        title: "The Sighing Abyss of Limbo",
-        desc: "Awakened by thunder, Dante descends into the First Circle where unbaptized souls sigh in grief without torment."
-      },
-      {
-        stanzaStart: 22,
-        image: "canto4-scene2.jpg",
-        badge: "Scene II of IV • Lines 67–105",
-        title: "The Four Great Poets of Antiquity",
-        desc: "Homer, Horace, Ovid, and Lucan welcome Virgil back and honor Dante as the sixth among their company."
-      },
-      {
-        stanzaStart: 35,
-        image: "canto4-scene3.jpg",
-        badge: "Scene III of IV • Lines 106–129",
-        title: "The Noble Castle & The Green Meadow",
-        desc: "Passing through seven gates, the poets enter a luminous citadel where ancient heroes dwell on fresh green lawns."
-      },
-      {
-        stanzaStart: 43,
-        image: "canto4-scene4.jpg",
-        badge: "Scene IV of IV • Lines 130–151",
-        title: "The Philosophic Family & Descent",
-        desc: "Aristotle sits surrounded by sages of antiquity before Virgil leads Dante out of the quiet air into darkness."
-      }
+      { stanzaStart: 0, image: "canto4-scene1.jpg", badge: "Scene I of IV • Lines 1–66", title: "The Sighing Abyss of Limbo", desc: "Awakened by thunder, Dante descends into the First Circle where unbaptized souls sigh in grief without torment." },
+      { stanzaStart: 22, image: "canto4-scene2.jpg", badge: "Scene II of IV • Lines 67–105", title: "The Four Great Poets of Antiquity", desc: "Homer, Horace, Ovid, and Lucan welcome Virgil back and honor Dante as the sixth among their company." },
+      { stanzaStart: 35, image: "canto4-scene3.jpg", badge: "Scene III of IV • Lines 106–129", title: "The Noble Castle & The Green Meadow", desc: "Passing through seven gates, the poets enter a luminous citadel where ancient heroes dwell on fresh green lawns." },
+      { stanzaStart: 43, image: "canto4-scene4.jpg", badge: "Scene IV of IV • Lines 130–151", title: "The Philosophic Family & Descent", desc: "Aristotle sits surrounded by sages of antiquity before Virgil leads Dante out of the quiet air into darkness." }
     ],
     c5: [
-      {
-        stanzaStart: 0,
-        image: "canto5-scene1.jpg",
-        badge: "Scene I of IV • Lines 1–24",
-        title: "Minos, Judge of Hell",
-        desc: "Snarling Minos wraps his tail around himself to assign each soul its circle."
-      },
-      {
-        stanzaStart: 9,
-        image: "canto5-scene2.jpg",
-        badge: "Scene II of IV • Lines 25–72",
-        title: "The Infernal Whirlwind",
-        desc: "The hellish storm drives the carnal sinners endlessly through pitch-black air."
-      },
-      {
-        stanzaStart: 25,
-        image: "canto5-scene3.jpg",
-        badge: "Scene III of IV • Lines 73–138",
-        title: "Paolo and Francesca",
-        desc: "Two lovers drift together like doves to recount how love led them to one death."
-      },
-      {
-        stanzaStart: 46,
-        image: "canto5-scene4.jpg",
-        badge: "Scene IV of IV • Lines 139–142",
-        title: "Dante Overcome by Pity",
-        desc: "Overwhelmed by grief and compassion, Dante faints and falls like a dead body."
-      }
+      { stanzaStart: 0, image: "canto5-scene1.jpg", badge: "Scene I of IV • Lines 1–24", title: "Minos, Judge of Hell", desc: "Snarling Minos wraps his tail around himself to assign each soul its circle." },
+      { stanzaStart: 9, image: "canto5-scene2.jpg", badge: "Scene II of IV • Lines 25–72", title: "The Infernal Whirlwind", desc: "The hellish storm drives the carnal sinners endlessly through pitch-black air." },
+      { stanzaStart: 25, image: "canto5-scene3.jpg", badge: "Scene III of IV • Lines 73–138", title: "Paolo and Francesca", desc: "Two lovers drift together like doves to recount how love led them to one death." },
+      { stanzaStart: 46, image: "canto5-scene4.jpg", badge: "Scene IV of IV • Lines 139–142", title: "Dante Overcome by Pity", desc: "Overwhelmed by grief and compassion, Dante faints and falls like a dead body." }
     ]
   };
 
@@ -1062,6 +1001,44 @@
     firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
   })();
 
+  /* ============================================================
+     BOOK NOTES DRAWER (Line-Range Notes from glossary-notes.js)
+     ============================================================ */
+  function ensureBookNoteDrawer() {
+    let drawer = document.getElementById("bookNotesDrawer");
+    if (drawer) return drawer;
+    drawer = document.createElement("aside");
+    drawer.id = "bookNotesDrawer";
+    drawer.className = "book-notes-drawer";
+    drawer.setAttribute("aria-label", "Book Reference Note");
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "book-notes-close";
+    closeBtn.id = "closeBookNotesDrawer";
+    closeBtn.textContent = "Close";
+    closeBtn.onclick = () => drawer.classList.remove("open");
+
+    const titleEl = document.createElement("h4");
+    titleEl.id = "bookNoteTitle";
+
+    const bodyEl = document.createElement("div");
+    bodyEl.id = "bookNoteBody";
+
+    drawer.appendChild(closeBtn);
+    drawer.appendChild(titleEl);
+    drawer.appendChild(bodyEl);
+    document.body.appendChild(drawer);
+    return drawer;
+  }
+
+  function openBookNoteDrawer(cantoLabel, note) {
+    const drawer = ensureBookNoteDrawer();
+    drawer.querySelector("#bookNoteTitle").textContent = `${cantoLabel} · Lines ${note.lines}`;
+    drawer.querySelector("#bookNoteBody").textContent = note.text;
+    drawer.classList.add("open");
+  }
+
   let activeScenes = [];
   let currentSceneIndex = 0;
   let sceneObserver = null;
@@ -1069,7 +1046,6 @@
   let lastScrollTop = 0;
   let lastScrollTime = performance.now();
 
-  /* Adjust crossfade speed based on reading scroll velocity */
   (function initScrollPaceTracker() {
     const readerPanel = document.getElementById("readerPanel");
     const storyFrame = document.getElementById("storyFrame");
@@ -1261,7 +1237,7 @@
   }
 
   function appendLineWithGlossary(targetEl, lineText, cantoId, stanzaIndex) {
-    if (typeof KEYWORD_GLOSSES === "undefined") {
+    if (typeof KEYWORD_GLOSSES === "undefined" || Array.isArray(KEYWORD_GLOSSES)) {
       targetEl.appendChild(document.createTextNode(lineText));
       return;
     }
@@ -1331,6 +1307,8 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       clearPinnedGlosses();
+      const drawer = document.getElementById("bookNotesDrawer");
+      if (drawer) drawer.classList.remove("open");
     }
   });
 
@@ -1392,6 +1370,7 @@
     const stanzas = (typeof CANTO_TEXTS !== "undefined") ? CANTO_TEXTS[canto.id] : null;
     const scenes = CANTO_SCENES[canto.id] || [];
     const anchorSet = new Set(scenes.map(s => s.stanzaStart));
+    const lineNotes = (window.CANTO_LINE_NOTES && window.CANTO_LINE_NOTES[canto.id]) || [];
 
     if (stanzas && stanzas.length > 0) {
       let lineCounter = 1;
@@ -1403,6 +1382,7 @@
         const linesInStanza = text.split("\n");
         const firstLineNumber = lineCounter;
         lineCounter += linesInStanza.length;
+        const lastLineNumber = lineCounter - 1;
 
         if (firstLineNumber >= 4 && (firstLineNumber - 4) % 3 === 0) {
           const numSpan = document.createElement('span');
@@ -1413,8 +1393,25 @@
 
         const pEl = document.createElement('p');
         appendFormattedStanza(pEl, text, canto.id, index);
-
         stanzaDiv.appendChild(pEl);
+
+        const matchedNotes = lineNotes.filter(
+          n => n.lineStart <= lastLineNumber && n.lineEnd >= firstLineNumber
+        );
+        if (matchedNotes.length > 0) {
+          const bar = document.createElement("div");
+          bar.className = "stanza-notes-bar";
+          matchedNotes.forEach(note => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "line-note-chip";
+            chip.textContent = `Note ${note.lines}`;
+            chip.onclick = () => openBookNoteDrawer(canto.label, note);
+            bar.appendChild(chip);
+          });
+          stanzaDiv.appendChild(bar);
+        }
+
         container.appendChild(stanzaDiv);
       });
     } else {
@@ -1452,11 +1449,13 @@
     const composition = document.getElementById('infernoComposition');
     const storyWrap = document.getElementById("storyStageWrapper");
     const mapHint = document.getElementById("mapHint");
+    const drawer = document.getElementById("bookNotesDrawer");
 
     if (sceneObserver) {
       sceneObserver.disconnect();
       sceneObserver = null;
     }
+    if (drawer) drawer.classList.remove("open");
 
     clearPinnedGlosses();
     app.classList.remove('split-active');
